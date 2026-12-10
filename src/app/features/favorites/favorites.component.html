@@ -1,0 +1,31 @@
+<section class="container py-4">
+  <h2 class="fw-bold mb-4">Mis Favoritos</h2>
+
+  @if (favorites$ | async; as favorites) {
+    @if (favorites.length === 0) {
+      <!-- Muestro el estado vacío -->
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-heart fs-1"></i>
+        <h5 class="mt-3">Aún no tienes favoritos</h5>
+        <p>Agrega productos desde el catálogo para verlos aquí.</p>
+        <a routerLink="/" class="btn btn-primary mt-2">
+          <i class="bi bi-grid me-1"></i>Ir al catálogo
+        </a>
+      </div>
+    } @else {
+      <p class="text-muted mb-4">{{ favorites.length }} producto(s) en favoritos</p>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @for (product of favorites; track product.id) {
+          <div class="col">
+            <app-product-card
+              [product]="product"
+              [favoritesOnly]="true"
+              (viewDetail)="onViewDetail($event)"
+              (toggleFavorite)="onRemoveFavorite($event)"
+            />
+          </div>
+        }
+      </div>
+    }
+  }
+</section>
